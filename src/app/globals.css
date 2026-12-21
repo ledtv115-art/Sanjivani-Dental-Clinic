@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: #ffffff;
+    color: #173b5c;
+  }
+
+  body {
+    @apply font-body antialiased text-deepNavy bg-white selection:bg-aquaTeal/20 selection:text-deepNavy;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+}
+
+/* Subtle pulse ring for the floating WhatsApp button */
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #25d366;
+  animation: whatsappPulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: -1;
+}
+
+/* Soft mesh glow for hero background */
+.hero-ambient {
+  background:
+    radial-gradient(680px 420px at 82% 24%, rgba(32, 169, 165, 0.12), transparent 68%),
+    radial-gradient(560px 420px at 14% 72%, rgba(36, 118, 185, 0.09), transparent 68%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbfd 100%);
+}
