@@ -99,7 +99,7 @@ export function HeroSection() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-center"
+                className="object-cover object-top sm:object-center"
               />
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deepNavy/30 via-transparent to-transparent"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CalendarCheck, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { ACTIVE_SERVICES, CLINIC } from "@/data/clinic";
@@ -17,8 +17,15 @@ export function AppointmentSection() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [minDate, setMinDate] = useState("");
 
-  const today = new Date().toISOString().split("T")[0];
+  useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    setMinDate(`${year}-${month}-${day}`);
+  }, []);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -199,7 +206,7 @@ export function AppointmentSection() {
                 <input
                   id="preferred-date"
                   type="date"
-                  min={today}
+                  min={minDate || undefined}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className="mt-2 w-full rounded-xl border border-iceBlue bg-softGrey/60 px-4 py-3 font-body text-sm text-deepNavy outline-none transition-colors focus:border-medicalBlue focus:bg-white focus:ring-2 focus:ring-medicalBlue/15"
@@ -266,14 +273,29 @@ export function AppointmentSection() {
                     Ready! WhatsApp should open with your enquiry details.
                   </span>
                 </div>
-                <a
-                  href={submittedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 font-secondary text-sm font-bold text-medicalBlue underline hover:text-deepNavy"
-                >
-                  Open WhatsApp
-                </a>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={submittedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 font-secondary text-sm font-bold text-medicalBlue underline hover:text-deepNavy"
+                  >
+                    Open WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setName("");
+                      setPhone("");
+                      setDate("");
+                      setMessage("");
+                      setSubmittedUrl(null);
+                    }}
+                    className="shrink-0 font-secondary text-xs font-semibold text-deepNavy/65 hover:text-deepNavy"
+                  >
+                    Reset
+                  </button>
+                </div>
               </div>
             )}
 

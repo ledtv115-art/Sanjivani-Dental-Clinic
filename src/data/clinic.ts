@@ -21,6 +21,7 @@ export const CLINIC = {
     "https://www.google.com/maps/search/?api=1&query=BXVII-1288%2F1%2C+Dhuri+Line+Road%2C+Opposite+Baba+Balak+Nath+Mandir%2C+Azad+Nagar%2C+Ludhiana%2C+Punjab+141002",
   mapsEmbedUrl:
     "https://www.google.com/maps?q=BXVII-1288/1,+Dhuri+Line+Road,+Opposite+Baba+Balak+Nath+Mandir,+Azad+Nagar,+Ludhiana,+Punjab+141002&output=embed",
+  // Update these URLs with Sanjivani Dental Clinic's official social media profiles when ready.
   social: {
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",
@@ -34,6 +35,7 @@ export interface DentalService {
   shortDescription: string;
   image: string;
   imageAlt: string;
+  imagePosition?: "top" | "center";
   /**
    * Suggested service toggle — set to `false` to hide any service
    * until confirmed by the clinic.
@@ -52,7 +54,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Thorough oral checkups and personalised guidance to understand your dental health clearly.",
     image: "/images/service-consultation.jpg",
-    imageAlt: "Dentist having a warm one-on-one consultation with a smiling patient",
+    imageAlt:
+      "Indian female dentist holding a mouth mirror and clipboard during a warm consultation with a smiling Indian male patient",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -61,7 +65,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Gentle, careful evaluation and care aimed at addressing tooth discomfort and preserving natural teeth.",
     image: "/images/service-root-canal.jpg",
-    imageAlt: "Doctor reviewing 3D dental root X-rays on an illuminated light board",
+    imageAlt:
+      "Indian male dentist in medical blue scrubs and loupes providing calm, attentive dental care",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -70,7 +76,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Routine oral hygiene cleaning to help maintain fresh breath, clean teeth, and healthy gums.",
     image: "/images/service-cleaning.jpg",
-    imageAlt: "Dentist in light blue scrubs holding a tooth-shaped mirror during patient checkup",
+    imageAlt:
+      "Smiling young Indian woman admiring her clean, natural teeth in a mirror with an Indian female dentist behind her",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -79,7 +87,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Restorative tooth care consultations to help repair cavities and protect everyday chewing comfort.",
     image: "/images/service-fillings.jpg",
-    imageAlt: "Dentist demonstrating tooth restoration using a clean tooth model",
+    imageAlt:
+      "Indian male dentist showing a clean white tooth model to an attentive young Indian patient",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -88,7 +98,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Calm, reassuring dental care and step-by-step aftercare guidance when a tooth requires removal.",
     image: "/images/service-extraction.jpg",
-    imageAlt: "Dentist wearing blue gloves performing gentle care under clinic lighting",
+    imageAlt:
+      "Gloved dental hands demonstrating a tooth cross-section model in medical blue clinical attire",
+    imagePosition: "center",
     enabled: true,
   },
   {
@@ -97,7 +109,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Personalised alignment consultations for teens and adults seeking balanced, confident smiles.",
     image: "/images/service-braces.jpg",
-    imageAlt: "Side-by-side dental models showing clear aligners and braces",
+    imageAlt:
+      "Smiling young Indian woman wearing clear ceramic braces while an Indian dentist shows a transparent aligner model",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -106,7 +120,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Dedicated consultations to discuss options for replacing missing teeth and restoring everyday comfort.",
     image: "/images/service-implants.jpg",
-    imageAlt: "Dental implant model showing crown and titanium root in a bright clinic",
+    imageAlt:
+      "Dentist showing a clear anatomical dental implant model across a consultation desk to a smiling Indian man",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -115,7 +131,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Thoughtful smile-focused consultations tailored around natural appearance and healthy oral care.",
     image: "/images/service-cosmetic.jpg",
-    imageAlt: "Indian woman laughing warmly with natural healthy white teeth",
+    imageAlt:
+      "Indian woman with a radiant, natural healthy smile inside a sunlit modern dental clinic lounge",
+    imagePosition: "top",
     enabled: true,
   },
   {
@@ -124,7 +142,9 @@ export const DENTAL_SERVICES: DentalService[] = [
     shortDescription:
       "Friendly, patient dental visits designed to help young children feel relaxed and build healthy habits.",
     image: "/images/service-pediatric.jpg",
-    imageAlt: "Happy young Indian girl smiling brightly with healthy teeth",
+    imageAlt:
+      "Happy young Indian boy holding a tooth model in a dental chair with his smiling mother and an Indian female dentist",
+    imagePosition: "top",
     enabled: true,
   },
 ];
@@ -144,15 +164,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "clinic-interior",
     src: "/images/gallery-interior.jpg",
-    alt: "Bright minimalist white dental treatment suite",
+    alt: "Modern Indian dental clinic operatory featuring a medical blue dental chair and aqua glass accents",
     title: "Modern Clinic Interior",
     category: "Clinic Space",
-    aspect: "square",
+    aspect: "tall",
   },
   {
     id: "patient-consultation",
     src: "/images/gallery-consultation.jpg",
-    alt: "South Asian doctor in white coat ready for patient consultation",
+    alt: "Indian female dentist discussing oral health care with a smiling Indian male patient",
     title: "Personalised Consultations",
     category: "Patient Care",
     aspect: "wide",
@@ -160,34 +180,34 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "treatment-environment",
     src: "/images/gallery-treatment.jpg",
-    alt: "Calm, tidy dental treatment environment",
+    alt: "Bright white and aqua dental treatment suite with clean ergonomic chairs",
     title: "Clean Treatment Environment",
-    category: "Oral Hygiene",
+    category: "Clinic Space",
     aspect: "wide",
-  },
-  {
-    id: "family-smiles",
-    src: "/images/gallery-family.jpg",
-    alt: "Happy Indian family sharing warm natural smiles",
-    title: "Smiles for Every Generation",
-    category: "Family Care",
-    aspect: "wide",
-  },
-  {
-    id: "childrens-care",
-    src: "/images/gallery-child.jpg",
-    alt: "Happy young Indian boy smiling outdoors",
-    title: "Gentle Care for Young Smiles",
-    category: "Kids Care",
-    aspect: "square",
   },
   {
     id: "oral-wellness",
     src: "/images/gallery-hygiene.jpg",
-    alt: "Neat sterile dental instruments and oral hygiene care setup",
+    alt: "Neat sterile stainless steel dental mirror and oral hygiene instruments",
     title: "Focus on Oral Wellness",
     category: "Dental Hygiene",
     aspect: "tall",
+  },
+  {
+    id: "family-smiles",
+    src: "/images/gallery-family.jpg",
+    alt: "Happy Indian parents smiling warmly with their young child",
+    title: "Smiles for Every Generation",
+    category: "Family Care",
+    aspect: "square",
+  },
+  {
+    id: "childrens-care",
+    src: "/images/gallery-child.jpg",
+    alt: "Happy young Indian girl smiling brightly with healthy teeth",
+    title: "Healthy, Confident Young Smiles",
+    category: "Kids Care",
+    aspect: "square",
   },
 ];
 
@@ -231,15 +251,15 @@ export const WHY_CHOOSE_POINTS = [
 
 export const HERO_IMAGE = {
   src: "/images/hero-consultation.jpg",
-  alt: "Dentist consulting warmly with a smiling patient in a bright modern dental clinic",
+  alt: "Indian dentist in medical blue scrubs consulting warmly with a smiling Indian woman patient in a modern dental clinic",
 };
 
 export const ABOUT_IMAGE = {
   src: "/images/about-clinic.jpg",
-  alt: "Bright modern dental clinic room with medical blue and white accents",
+  alt: "Modern Indian dental clinic reception and waiting lounge with ice-blue seating and warm wood accents",
 };
 
 export const WHY_CHOOSE_IMAGE = {
   src: "/images/why-choose-us.jpg",
-  alt: "Happy Indian family smiling warmly together",
+  alt: "Calm Indian woman smiling comfortably in a dental chair beside a gentle Indian female dentist",
 };

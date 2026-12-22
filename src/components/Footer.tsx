@@ -94,8 +94,8 @@ export function Footer() {
             <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-aquaTeal">
               Dental Services
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {ACTIVE_SERVICES.slice(0, 7).map((service) => (
+            <ul className="mt-4 space-y-2">
+              {ACTIVE_SERVICES.map((service) => (
                 <li key={service.id}>
                   <a
                     href="#services"

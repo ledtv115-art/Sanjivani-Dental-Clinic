@@ -86,7 +86,7 @@ export function WhyChooseSection() {
               className="pointer-events-none absolute -bottom-4 -left-4 h-full w-full rounded-[2.25rem] bg-gradient-to-tr from-aquaTeal/20 to-medicalBlue/15"
               aria-hidden="true"
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white bg-[#a7b0b9] shadow-cardHover">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white bg-iceBlue shadow-cardHover">
               <Image
                 src={WHY_CHOOSE_IMAGE.src}
                 alt={WHY_CHOOSE_IMAGE.alt}
@@ -100,10 +100,10 @@ export function WhyChooseSection() {
               />
               <div className="absolute inset-x-5 bottom-5 text-white">
                 <p className="font-secondary text-[11px] font-bold uppercase tracking-[0.18em] text-iceBlue">
-                  Family-Friendly Care
+                  Comfortable Care
                 </p>
                 <p className="mt-1 font-heading text-lg font-bold leading-snug">
-                  Comfort and care for every generation.
+                  A calm, reassuring visit for every patient.
                 </p>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ACTIVE_SERVICES } from "@/data/clinic";
+import { ACTIVE_SERVICES, CLINIC } from "@/data/clinic";
 import { buildServiceEnquiryUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -46,7 +46,9 @@ export function ServicesSection() {
                   alt={service.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
+                    service.imagePosition === "center" ? "object-center" : "object-top"
+                  }`}
                 />
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deepNavy/20 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40"
@@ -80,10 +82,10 @@ export function ServicesSection() {
         <p className="mx-auto mt-10 max-w-xl text-center font-body text-xs text-deepNavy/55">
           Service availability may vary. Please call or WhatsApp{" "}
           <a
-            href={`tel:+919872184839`}
+            href={CLINIC.phoneHref}
             className="font-semibold text-medicalBlue hover:underline"
           >
-            +91 98721 84839
+            {CLINIC.phoneDisplay}
           </a>{" "}
           to confirm specific treatments before your visit.
         </p>

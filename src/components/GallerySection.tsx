@@ -88,7 +88,11 @@ export function GallerySection() {
                     alt={item.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
+                      item.id === "oral-wellness" || item.id === "treatment-environment"
+                        ? "object-center"
+                        : "object-top"
+                    }`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-deepNavy/75 via-deepNavy/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-deepNavy opacity-0 shadow-soft backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
